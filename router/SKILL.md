@@ -10,7 +10,7 @@ description: >
   shipping (game jam, Steam, itch). Start here
   when unsure which gamedev skill to use.
 license: Apache-2.0
-compatibility: Engine-agnostic dispatcher over the skills/ collection (67 skills, 8 categories)
+compatibility: Engine-agnostic dispatcher over the skills/ collection (71 skills, 8 categories)
 metadata:
   engine: none
   category: router
@@ -72,9 +72,10 @@ After the engine, read the request for task signals (three **additive** categori
 
 - **disciplines** (cross-engine concepts): `game-ai`, `procedural-gen`, `dialogue-systems`,
   `save-systems`, `audio-design`, `shader-programming`, `physics-tuning`, `level-design`,
-  `input-systems`, `game-feel`, `camera-systems`, `game-ui-ux`, `performance-optimization`.
+  `input-systems`, `game-feel`, `camera-systems`, `game-ui-ux`, `performance-optimization`,
+  `multiplayer-servers`.
   Triggered by concept words ("pathfinding", "save slots", "fragment shader", "screen shake",
-  "camera follow", "HUD/menu", "optimize/low FPS").
+  "camera follow", "HUD/menu", "optimize/low FPS", "multiplayer/WebSocket/matchmaking").
 - **genres** (whole-game templates): `platformer`, `roguelike`, `rpg`, `fps-shooter`,
   `tower-defense`, `card-game`, `visual-novel`, `survival-crafting`, `puzzle`. Triggered by genre
   words ("make a roguelike", "deckbuilder").
@@ -101,7 +102,8 @@ File signals sharpen this: `*.yarn`/`*.ink` → `dialogue-systems`/`visual-novel
   `unreal-cpp-gameplay`; input `unreal-enhanced-input`; AI `unreal-behavior-trees`; VFX
   `unreal-niagara`; ship `unreal-packaging`.
 - **Web** (`skills/web-engines/`): `phaser-core`, `phaser-arcade-physics`; `pixijs-rendering`;
-  `threejs-scene-setup`, `threejs-gltf-loading`, `threejs-materials-lighting`.
+  `threejs-scene-setup`, `threejs-gltf-loading`, `threejs-materials-lighting`;
+  `webgpu-canvas-mobile`.
 - **Other** (`skills/other-engines/`): `bevy-ecs`, `pygame-core`, `love2d-core`, `roblox-luau`,
   `roblox-datastores`.
 
@@ -122,6 +124,7 @@ File signals sharpen this: `*.yarn`/`*.ink` → `dialogue-systems`/`visual-novel
 | camera follow, deadzone, look-ahead, orbit, first-person | `camera-systems` | `godot-2d-movement` / `godot-3d-essentials` / Cinemachine |
 | HUD, menu, UI layout, scaling, safe area, focus nav | `game-ui-ux` | `godot-ui-control` / Unity UI (UGUI/UI Toolkit) |
 | low FPS, optimize, draw calls, GC spike, pooling, profiler | `performance-optimization` | engine profiler + `physics-tuning` |
+| multiplayer, WebSocket, matchmaking, Durable Objects, netcode, tick server | `multiplayer-servers` | `godot-multiplayer` / web/desktop client adapter |
 
 ### 3c. Genres — **compose** engine + disciplines (bind `*` to the detected engine)
 
@@ -141,6 +144,8 @@ File signals sharpen this: `*.yarn`/`*.ink` → `dialogue-systems`/`visual-novel
 
 `game-jam` (jam, 48-hour, Ludum Dare/GMTK) · `prototype-fast` (vertical slice, MVP, greybox) ·
 `agentic-game-studio` (multi-agent, MCP/DCC, generated assets, budget, evidence gate) ·
+`mobile-game-publish` (Android/iOS, Capacitor, APK/AAB, Google Play, App Store) ·
+`desktop-game-publish` (Electron, Tauri, NSIS, AppImage, auto-update, desktop release) ·
 `steam-publish` (Steam, Steamworks, depot; `steam_appid.txt`) · `itch-publish` (itch.io, butler;
 `.itch.toml`).
 
