@@ -79,10 +79,15 @@ steps:
       - "-ceu"
       - |
         npx cap sync android
-        cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
-        if [ "${_BUILD_TYPE}" = "release" ] && [ -z "${ANDROID_KEYSTORE_PATH:-}" ]; then
-          echo "FAIL CLOSED: release AAB requires Secret Manager keystore" >&2
-          exit 1
+        cd android && chmod +x gradlew
+        if [ "${_BUILD_TYPE}" = "release" ]; then
+          if [ -z "$${ANDROID_KEYSTORE_PATH:-}" ]; then
+            echo "FAIL CLOSED: release AAB requires Secret Manager keystore" >&2
+            exit 1
+          fi
+          ./gradlew bundleRelease --no-daemon
+        else
+          ./gradlew assembleDebug --no-daemon
         fi
 ```
 

@@ -79,7 +79,12 @@ export function sampleSnapshotPair(
   renderTimeMs: number,
   interpDelayMs = 80,
 ) {
+  if (snapshots.length === 0) return { x: 0, y: 0 };
   const targetTs = renderTimeMs - interpDelayMs;
+  // Hold the oldest snapshot until the interpolation buffer accumulates enough history
+  if (targetTs <= snapshots[0].ts) {
+    return { x: snapshots[0].x, y: snapshots[0].y };
+  }
   for (let i = snapshots.length - 2; i >= 0; i--) {
     const a = snapshots[i];
     const b = snapshots[i + 1];
@@ -89,7 +94,8 @@ export function sampleSnapshotPair(
       return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
     }
   }
-  return snapshots[snapshots.length - 1] ?? { x: 0, y: 0 };
+  const latest = snapshots[snapshots.length - 1];
+  return { x: latest.x, y: latest.y };
 }
 ```
 
