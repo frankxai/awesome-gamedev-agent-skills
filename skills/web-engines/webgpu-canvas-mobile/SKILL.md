@@ -55,22 +55,33 @@ export function createFixedLoop(stepFn, renderFn, fixedDt = 1 / 60) {
   let last = performance.now();
   let acc = 0;
   let rafId = 0;
+  let running = false;
 
   function frame(now) {
+    if (!running) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     acc += dt;
-    while (acc >= fixedDt) {
+    while (running && acc >= fixedDt) {
       stepFn(fixedDt);
       acc -= fixedDt;
     }
+    if (!running) return;
     renderFn(acc / fixedDt);
-    rafId = requestAnimationFrame(frame);
+    if (running) rafId = requestAnimationFrame(frame);
   }
 
   return {
-    start() { last = performance.now(); rafId = requestAnimationFrame(frame); },
-    stop() { cancelAnimationFrame(rafId); },
+    start() {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    },
+    stop() {
+      running = false;
+      cancelAnimationFrame(rafId);
+    },
   };
 }
 ```

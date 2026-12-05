@@ -72,13 +72,13 @@ steps:
       - |
         npm ci --prefer-offline --no-audit
         npm run build:native
+        npx cap sync android
   - id: "gradle-build"
     name: "ghcr.io/cirruslabs/android-sdk:34"
     entrypoint: "bash"
     args:
       - "-ceu"
       - |
-        npx cap sync android
         cd android && chmod +x gradlew
         if [ "${_BUILD_TYPE}" = "release" ]; then
           if [ -z "$${ANDROID_KEYSTORE_PATH:-}" ]; then
@@ -89,6 +89,18 @@ steps:
         else
           ./gradlew assembleDebug --no-daemon
         fi
+  - id: "play-upload-gate"
+    name: "node:20-bookworm"
+    entrypoint: "bash"
+    args:
+      - "-ceu"
+      - |
+        if [ "${_UPLOAD_PLAY_INTERNAL}" != "true" ]; then
+          echo "Play Console upload skipped (fail-closed human gate)."
+          exit 0
+        fi
+        echo "Play Console internal track upload requires Secret-Manager publisher." >&2
+        exit 1
 ```
 
 ## Pitfalls & gotchas
