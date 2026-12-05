@@ -4,19 +4,19 @@
 
 <p align="center">
   <img src="docs/assets/banner.png" width="820"
-       alt="awesome-gamedev-agent-skills — game-dev skills for your AI coding agent. Build any game, in any engine. 67 skills and a router across 10 engines, installed with one command. Sample game screenshots: a cozy farming sim, a metroidvania, a low-poly 3D island, an atmospheric platformer, and a top-down dungeon crawler.">
+       alt="awesome-gamedev-agent-skills — game-dev skills for your AI coding agent. Build any game, in any engine. 71 skills and a router across 10 engines, installed with one command. Sample game screenshots: a cozy farming sim, a metroidvania, a low-poly 3D island, an atmospheric platformer, and a top-down dungeon crawler.">
 </p>
 
 **Game-development expertise for AI coding agents — install once, and a router loads the
 right skill for whatever you're building.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-66%20%2B%20router-brightgreen)](skills/)
+[![Skills](https://img.shields.io/badge/skills-71%20%2B%20router-brightgreen)](skills/)
 [![Format](https://img.shields.io/badge/format-Agent%20Skills-informational)](docs/SKILL-FORMAT.md)
 [![Last commit](https://img.shields.io/github/last-commit/gamedev-skills/awesome-gamedev-agent-skills)](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/commits/main)
 
 [Agent Skills](docs/SKILL-FORMAT.md) are small capability files an AI agent loads only when it
-needs them. This repo gives your agent **67 game-dev skills** and a **router** that picks the
+needs them. This repo gives your agent **71 game-dev skills** and a **router** that picks the
 right ones for you. You describe what you're building; the agent loads the matching engine and
 task skills before it writes code.
 
@@ -37,13 +37,13 @@ task skills before it writes code.
 ## Quick start
 
 **One command, any agent.** The [`skills`](https://www.npmjs.com/package/skills) CLI detects the
-coding agent you already use and installs the router plus all 67 skills into the right place:
+coding agent you already use and installs the router plus all 71 skills into the right place:
 
 ```bash
 npx skills add gamedev-skills/awesome-gamedev-agent-skills --list
 ```
 
-Do **not** bulk-install all 67 skills into a production agent. Preview with `--list`, then install the **router plus one engine**. Scan packs with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) first. This frankxai repo tracks upstream [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
+Do **not** bulk-install all 71 skills into a production agent. Preview with `--list`, then install the **router plus one engine**. Scan packs with [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) first. This frankxai repo tracks upstream [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills).
 
 ```bash
 npx skills add gamedev-skills/awesome-gamedev-agent-skills
@@ -114,7 +114,7 @@ engine), while disciplines, genres, and workflows are additive on top.
 
 ## Catalog
 
-67 skills across 8 categories — each links to its `SKILL.md` below.
+71 skills across 8 categories — each links to its `SKILL.md` below.
 
 ### Engines
 
@@ -162,7 +162,7 @@ engine), while disciplines, genres, and workflows are additive on top.
 | [`unreal-niagara`](skills/unreal/unreal-niagara/SKILL.md) | Niagara VFX: systems, emitters, modules, parameters |
 | [`unreal-packaging`](skills/unreal/unreal-packaging/SKILL.md) | Packaging/cooking projects, build configs, shipping builds |
 
-#### Web engines — 6 ([`skills/web-engines/`](skills/web-engines/)) · Phaser 3 · PixiJS v8 · three.js r165+
+#### Web engines — 7 ([`skills/web-engines/`](skills/web-engines/)) · Phaser 3 · PixiJS v8 · three.js r165+ · Canvas2D/WebGPU
 
 | Skill | Scope |
 |-------|-------|
@@ -172,6 +172,7 @@ engine), while disciplines, genres, and workflows are additive on top.
 | [`threejs-scene-setup`](skills/web-engines/threejs-scene-setup/SKILL.md) | Three.js scene/camera/renderer/animation-loop, resizing, controls |
 | [`threejs-gltf-loading`](skills/web-engines/threejs-gltf-loading/SKILL.md) | Loading glTF/GLB + skinned animation (`GLTFLoader`/`AnimationMixer`) |
 | [`threejs-materials-lighting`](skills/web-engines/threejs-materials-lighting/SKILL.md) | Materials (PBR), lights, shadows, environment maps |
+| [`webgpu-canvas-mobile`](skills/web-engines/webgpu-canvas-mobile/SKILL.md) | Fixed-timestep Canvas2D/WebGL2/WebGPU loops, DPR clamping, mobile audio unlock |
 
 #### Other engines — 5 ([`skills/other-engines/`](skills/other-engines/)) · Bevy · pygame · LÖVE · Roblox
 
@@ -183,7 +184,7 @@ engine), while disciplines, genres, and workflows are additive on top.
 | [`roblox-luau`](skills/other-engines/roblox-luau/SKILL.md) | Roblox Luau scripting: services, instances, client/server model |
 | [`roblox-datastores`](skills/other-engines/roblox-datastores/SKILL.md) | Persistent data with `DataStoreService`: sessions, limits, ordered stores |
 
-### Disciplines — 13 ([`skills/disciplines/`](skills/disciplines/))
+### Disciplines — 14 ([`skills/disciplines/`](skills/disciplines/))
 
 Cross-engine concepts that load alongside the detected engine skill.
 
@@ -202,6 +203,7 @@ Cross-engine concepts that load alongside the detected engine skill.
 | [`game-ui-ux`](skills/disciplines/game-ui-ux/SKILL.md) | Cross-engine HUD/menus: anchors, resolution scaling, safe areas, focus navigation |
 | [`camera-systems`](skills/disciplines/camera-systems/SKILL.md) | 2D follow/deadzone/look-ahead + bounds, 3D orbit/first-person, screen-shake hook |
 | [`performance-optimization`](skills/disciplines/performance-optimization/SKILL.md) | Profile-first: frame budget, CPU/GPU triage, draw calls, pooling, GC, asset budgets |
+| [`multiplayer-servers`](skills/disciplines/multiplayer-servers/SKILL.md) | Edge async, Durable Object WebSocket rooms, 20–30 TPS authoritative tick servers |
 
 ### Genres — 9 ([`skills/genres/`](skills/genres/))
 
@@ -220,13 +222,15 @@ primitives.
 | [`survival-crafting`](skills/genres/survival-crafting/SKILL.md) | Resource gathering, inventory, crafting, needs, base building |
 | [`puzzle`](skills/genres/puzzle/SKILL.md) | Grid/board state, match/rule resolution, undo, level progression |
 
-### Workflows — 5 ([`skills/workflows/`](skills/workflows/))
+### Workflows — 7 ([`skills/workflows/`](skills/workflows/))
 
 | Skill | Scope |
 |-------|-------|
 | [`game-jam`](skills/workflows/game-jam/SKILL.md) | Scope/plan/execute a jam build under time limits; submit |
 | [`prototype-fast`](skills/workflows/prototype-fast/SKILL.md) | Greybox a playable vertical slice quickly; cut scope; validate the fun |
 | [`agentic-game-studio`](skills/workflows/agentic-game-studio/SKILL.md) | Govern a multi-agent engine/asset/MCP slice through playable evidence and independent review |
+| [`mobile-game-publish`](skills/workflows/mobile-game-publish/SKILL.md) | Package & ship Capacitor/HTML5 games to Android APK/AAB and iOS with offline bundles |
+| [`desktop-game-publish`](skills/workflows/desktop-game-publish/SKILL.md) | Package, sign, auto-update & release Electron/Tauri desktop games and studios |
 | [`steam-publish`](skills/workflows/steam-publish/SKILL.md) | Steamworks onboarding: app/depots, store page, builds, release checklist |
 | [`itch-publish`](skills/workflows/itch-publish/SKILL.md) | Publish/update on itch.io: project page, channels, `butler` uploads |
 
@@ -299,7 +303,7 @@ func _physics_process(delta: float) -> void:
 ## Repository layout
 
 ```
-skills/        67 specialized skills, grouped by engine / discipline / genre / workflow
+skills/        71 specialized skills, grouped by engine / discipline / genre / workflow
 router/        the master router skill (+ references/)
 catalog/       dated source/MCP landscapes, report index, and workflow-budget forecasts
 contracts/     Structural schemas for admission, transitions, approvals, and asset readiness

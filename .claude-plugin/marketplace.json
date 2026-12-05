@@ -8,7 +8,7 @@
     {
       "name": "gamedev",
       "source": "./",
-      "description": "Everything: the master router plus all 67 game-dev skills across every engine, discipline, genre, and workflow.",
+      "description": "Everything: the master router plus all 71 game-dev skills across every engine, discipline, genre, and workflow.",
       "skills": [
         "./router",
         "./skills/godot/godot-gdscript",
@@ -46,6 +46,7 @@
         "./skills/web-engines/threejs-scene-setup",
         "./skills/web-engines/threejs-gltf-loading",
         "./skills/web-engines/threejs-materials-lighting",
+        "./skills/web-engines/webgpu-canvas-mobile",
         "./skills/other-engines/bevy-ecs",
         "./skills/other-engines/pygame-core",
         "./skills/other-engines/love2d-core",
@@ -64,6 +65,7 @@
         "./skills/disciplines/game-ui-ux",
         "./skills/disciplines/camera-systems",
         "./skills/disciplines/performance-optimization",
+        "./skills/disciplines/multiplayer-servers",
         "./skills/genres/platformer",
         "./skills/genres/roguelike",
         "./skills/genres/rpg",
@@ -76,6 +78,8 @@
         "./skills/workflows/game-jam",
         "./skills/workflows/prototype-fast",
         "./skills/workflows/agentic-game-studio",
+        "./skills/workflows/mobile-game-publish",
+        "./skills/workflows/desktop-game-publish",
         "./skills/workflows/steam-publish",
         "./skills/workflows/itch-publish"
       ]
@@ -141,14 +145,15 @@
     {
       "name": "web-engines",
       "source": "./",
-      "description": "Web game frameworks: Phaser 3, PixiJS v8, three.js.",
+      "description": "Web game frameworks: Phaser 3, PixiJS v8, three.js, Canvas2D/WebGL2/WebGPU.",
       "skills": [
         "./skills/web-engines/phaser-core",
         "./skills/web-engines/phaser-arcade-physics",
         "./skills/web-engines/pixijs-rendering",
         "./skills/web-engines/threejs-scene-setup",
         "./skills/web-engines/threejs-gltf-loading",
-        "./skills/web-engines/threejs-materials-lighting"
+        "./skills/web-engines/threejs-materials-lighting",
+        "./skills/web-engines/webgpu-canvas-mobile"
       ]
     },
     {
@@ -180,7 +185,8 @@
         "./skills/disciplines/game-feel",
         "./skills/disciplines/game-ui-ux",
         "./skills/disciplines/camera-systems",
-        "./skills/disciplines/performance-optimization"
+        "./skills/disciplines/performance-optimization",
+        "./skills/disciplines/multiplayer-servers"
       ]
     },
     {
@@ -207,6 +213,8 @@
         "./skills/workflows/game-jam",
         "./skills/workflows/prototype-fast",
         "./skills/workflows/agentic-game-studio",
+        "./skills/workflows/mobile-game-publish",
+        "./skills/workflows/desktop-game-publish",
         "./skills/workflows/steam-publish",
         "./skills/workflows/itch-publish"
       ]

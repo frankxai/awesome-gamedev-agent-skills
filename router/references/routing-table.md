@@ -61,6 +61,7 @@ a real folder at `skills/<category>/<name>/SKILL.md`. Trigger words (`says:`) an
 | `threejs-scene-setup` | "three.js", `THREE.Scene`, `WebGLRenderer`, render loop; dep `three` |
 | `threejs-gltf-loading` | "load gltf", `GLTFLoader`, `AnimationMixer`; `*.gltf`/`*.glb` |
 | `threejs-materials-lighting` | `MeshStandardMaterial`, "lighting", "shadows", env maps |
+| `webgpu-canvas-mobile` | "Canvas2D game loop", "WebGPU", "WebGL2", "DPR", "mobile canvas FPS", `requestAnimationFrame` |
 
 ### Other engines (`skills/other-engines/`)
 
@@ -89,6 +90,7 @@ a real folder at `skills/<category>/<name>/SKILL.md`. Trigger words (`says:`) an
 | `camera-systems` | camera follow, follow camera, deadzone, look-ahead, camera bounds/limits, third-person/orbit camera, first-person look, Cinemachine, camera jitter | `godot-2d-movement`/`godot-3d-essentials` / Unity Cinemachine 3 / Godot `Camera2D`/`Camera3D` |
 | `game-ui-ux` | HUD, health bar, main/pause/settings menu, UI layout, anchors, UI scaling, aspect ratio, safe area, controller/keyboard menu nav | `godot-ui-control` / Unity UI (UGUI/UI Toolkit) |
 | `performance-optimization` | performance, optimize, low/dropping FPS, frame drops, stutter, lag, frame budget, draw calls, batching, GC spikes, object pooling, profiler | engine profiler (Godot Monitors / Unity Profiler / Unreal `stat unit`) + `physics-tuning` |
+| `multiplayer-servers` | multiplayer server, WebSocket room, Durable Objects, Colyseus, Nakama, matchmaking, tick rate, client prediction | `godot-multiplayer` / web/desktop netcode |
 
 ## Genres (`skills/genres/`) — whole-game templates, **compose** engine + disciplines
 
@@ -111,6 +113,8 @@ a real folder at `skills/<category>/<name>/SKILL.md`. Trigger words (`says:`) an
 | `game-jam` | game jam, 48-hour game, Ludum Dare / GMTK, jam submission |
 | `prototype-fast` | prototype fast, vertical slice, MVP game, greybox |
 | `agentic-game-studio` | multi-agent game studio, engine or DCC MCP, generated-asset pipeline, token/media budget, independent game release gate |
+| `mobile-game-publish` | mobile game, Capacitor, Android APK/AAB, iOS Xcode, Google Play, App Store, ASO; `capacitor.config.*` |
+| `desktop-game-publish` | desktop game/studio, Electron, Tauri, NSIS installer, AppImage, DMG, auto-update; `electron-builder.yml` |
 | `steam-publish` | publish on Steam, Steamworks, store page, depot/build upload; `steam_appid.txt` |
 | `itch-publish` | publish on itch, itch.io page, `butler push`, upload build; `.itch.toml` |
 

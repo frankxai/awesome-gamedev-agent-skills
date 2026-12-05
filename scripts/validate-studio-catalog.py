@@ -14,7 +14,7 @@ from studio_policy import ApprovalVerifier, ASSET_FIELDS, POLICY_FIELDS, TRANSIT
 
 ROOT = Path(__file__).resolve().parents[1]
 HTTPS = re.compile(r"^https://")
-COUNT = 67
+COUNT = 71
 MCP_STATUSES = {"reference", "candidate", "evaluate", "watch"}
 SOURCE_DECISIONS = {"reference", "evaluate", "adopted"}
 PRIVATE_MARKERS = {"installed", "available-local-skill", "internal-installed"}
